@@ -6,12 +6,35 @@
 <title>هیربدِ واژه‌ها | مهدی خالقی — دبیر ادبیات</title>
 <meta name="description" content="وب‌سایت مهدی خالقی، دبیر ادبیات — درس‌گفتارها، جزوه‌ها، نمونه‌سؤال‌ها و نوشته‌هایی درباره‌ی زبان و ادبیات فارسی. برای همکاران، پژوهشگران و دانش‌آموزان.">
 <meta name="author" content="مهدی خالقی">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="هیربدِ واژه‌ها | مهدی خالقی — دبیر ادبیات">
+<meta property="og:description" content="وب‌سایت مهدی خالقی، دبیر ادبیات — درس‌گفتارها، جزوه‌ها، نمونه‌سؤال‌ها و نوشته‌هایی درباره‌ی زبان و ادبیات فارسی. برای همکاران، پژوهشگران و دانش‌آموزان.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="پوستر هیربدِ واژه‌ها — مهدی خالقی، دبیر ادبیات">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هیربدِ واژه‌ها | مهدی خالقی — دبیر ادبیات">
+<meta name="twitter:description" content="وب‌سایت مهدی خالقی، دبیر ادبیات — درس‌گفتارها، جزوه‌ها، نمونه‌سؤال‌ها و نوشته‌هایی درباره‌ی زبان و ادبیات فارسی.">
+<meta name="twitter:image" content="og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.loader { display: none; }</style></noscript>
 </head>
-<body>
+<body class="no-js">
+<script>document.body.classList.remove("no-js");</script>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="loader-name">هِیربدِ واژه‌ها</p>
+  <span class="loader-line"></span>
+</div>
+
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -19,7 +42,10 @@
       <span class="brand-name">هِیربدِ واژه‌ها</span>
       <span class="brand-tag">از کلاس ادبیات تا جهان واژه‌ها</span>
     </a>
-    <nav class="main-nav" aria-label="منوی اصلی">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span aria-hidden="true">☰</span> منو
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
       <a href="#home">خانه</a>
       <a href="#about">درباره من</a>
       <a href="#lessons">درس‌ها</a>
@@ -31,19 +57,20 @@
     </nav>
     <div class="search-box">
       <label class="visually-hidden" for="site-search">جستجو در سایت</label>
-      <input type="search" id="site-search" placeholder="جستجو: درس، جزوه، نمونه سوال…" autocomplete="off" aria-label="جستجو در سایت">
+      <input type="search" id="site-search" placeholder="جستجو: درس، جزوه، نمونه سوال…" autocomplete="off" aria-label="جستجو در سایت" aria-expanded="false" aria-controls="search-results" role="combobox" aria-autocomplete="list">
       <div class="search-results" id="search-results" role="listbox" aria-label="نتایج جستجو"></div>
+      <p class="visually-hidden" id="search-status" aria-live="polite"></p>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <!-- خانه / معرفی -->
-  <section id="home" class="hero">
+  <!-- خانه -->
+  <section id="home" class="hero" aria-label="خانه">
     <h1 class="visually-hidden">هِیربدِ واژه‌ها</h1>
-    <div class="container hero-poster-wrap">
-      <img class="hero-poster" src="images/poster.jpg" alt="پوستر هیربدِ واژه‌ها — استاد مهدی خالقی، دبیر تخصصی ادبیات و علوم و فنون ادبی" width="1080" height="604">
+    <div class="hero-poster-wrap">
+      <img class="hero-poster" src="images/poster.jpg" alt="پوستر هیربدِ واژه‌ها — مهدی خالقی، دبیر تخصصی ادبیات و علوم و فنون ادبی" width="1600" height="900" fetchpriority="high">
     </div>
     <div class="hero-content">
       <p class="hero-intro">
@@ -56,13 +83,30 @@
         <a class="btn btn-outline" href="#lessons">درس‌ها</a>
       </div>
     </div>
+
+    <!-- فال حافظ -->
+    <div class="fal-wrap" id="fal">
+      <div class="fal-panel">
+        <h2 class="fal-title">فال حافظ</h2>
+        <p class="fal-lead">دیوان را بگشایید؛ یک بیت از حافظ با شما می‌آید.</p>
+        <div class="fal-verse" id="fal-verse" aria-live="polite">
+          <p class="fal-empty" id="fal-empty">برای گرفتن فال، دکمه‌ی زیر را بزنید.</p>
+        </div>
+        <p class="fal-meta" id="fal-meta" hidden></p>
+        <p class="fal-note" id="fal-note" hidden>تفسیر این فال با خواننده است.</p>
+        <p class="fal-count" id="fal-count" hidden></p>
+        <div class="fal-actions">
+          <button class="btn btn-gold" id="fal-button" type="button">یک بیت از حافظ بگیرید</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- درباره من -->
-  <section id="about" class="section">
+  <section id="about" class="section reveal">
     <div class="container about-grid">
       <div class="about-photo">
-        <img class="teacher-photo" src="images/teacher.jpg" alt="مهدی خالقی — دبیر ادبیات" width="255" height="342">
+        <img class="teacher-photo" src="images/teacher.jpg" alt="مهدی خالقی — دبیر ادبیات" width="772" height="1029">
         <p class="photo-caption">مهدی خالقی — دبیر ادبیات</p>
       </div>
       <div class="about-text">
@@ -93,41 +137,44 @@
     </div>
   </section>
 
-  <!-- گالری ادبی -->
-  <section class="section gallery" aria-label="نگارخانه‌ی ادبی">
+  <!-- نگارخانه‌ی ادبی -->
+  <section id="gallery" class="section section-alt section-wide reveal" aria-label="نگارخانه‌ی ادبی">
     <div class="container">
-      <h2>در جهان واژه‌ها</h2>
+      <div class="section-head">
+        <h2>در جهان واژه‌ها</h2>
+        <p class="section-lead">سه توقف: توس، شیراز، و خوشنویسی.</p>
+      </div>
       <div class="gallery-grid">
         <figure>
           <img src="images/ferdowsi.jpg" alt="آرامگاه فردوسی در توس" loading="lazy" width="1600" height="1200">
-          <figcaption>آرامگاه فردوسی، توس — عکس: Arashk rp2، <span class="nowrap">CC BY-SA 4.0</span></figcaption>
+          <figcaption><strong>آرامگاه فردوسی، توس</strong>عکس: Arashk rp2، <bdi dir="ltr">CC BY-SA 4.0</bdi> — <a class="nowrap" href="https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi_Tus,_Iran.jpg" target="_blank" rel="noopener">ویکی‌مدیا کامنز</a></figcaption>
         </figure>
         <figure>
           <img src="images/hafezieh.jpg" alt="آرامگاه حافظ (حافظیه) در شیراز" loading="lazy" width="1280" height="853">
-          <figcaption>حافظیه، شیراز — عکس: Bernard Gagnon، <span class="nowrap">CC BY-SA 4.0</span></figcaption>
+          <figcaption><strong>حافظیه، شیراز</strong>عکس: Bernard Gagnon، <bdi dir="ltr">CC BY-SA 4.0</bdi> — <a class="nowrap" href="https://commons.wikimedia.org/wiki/File:Tomb_of_Hafez,_Shiraz_02.jpg" target="_blank" rel="noopener">ویکی‌مدیا کامنز</a></figcaption>
         </figure>
         <figure>
           <img src="images/calligraphy.jpg" alt="نمونه‌ی خوشنویسی شکسته‌نستعلیق" loading="lazy" width="800" height="1175">
-          <figcaption>خوشنویسی شکسته‌نستعلیق — اثر عبدالمجید طالقانی، مالکیت عمومی</figcaption>
+          <figcaption><strong>خوشنویسی شکسته‌نستعلیق</strong>اثر عبدالمجید طالقانی، مالکیت عمومی — <a class="nowrap" href="https://commons.wikimedia.org/wiki/File:Calligraphy_in_Shakastah_Nasta%CA%BBliq_script.jpg" target="_blank" rel="noopener">ویکی‌مدیا کامنز</a></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <!-- درس‌ها -->
-  <section id="lessons" class="section">
+  <section id="lessons" class="section reveal">
     <div class="container">
       <h2>درس‌ها</h2>
       <p class="section-lead">درس‌گفتارهای ادبیات فارسی — از کلاس تا خوانش متن.</p>
       <div class="empty-state">
         <p class="empty-title">به‌زودی اضافه می‌شود</p>
-        <p>درس‌های این بخش به‌تدریج منتشر می‌شوند. برای افزودن درس جدید، به README-fa.md مراجعه کنید.</p>
+        <p>درس‌های این بخش به‌تدریج منتشر می‌شوند.</p>
       </div>
     </div>
   </section>
 
   <!-- جزوه‌ها -->
-  <section id="handouts" class="section section-alt">
+  <section id="handouts" class="section section-alt reveal">
     <div class="container">
       <h2>جزوه‌ها</h2>
       <p class="section-lead">جزوه‌های درسی و خلاصه‌ی مباحث ادبیات.</p>
@@ -139,7 +186,7 @@
   </section>
 
   <!-- نمونه سوال‌ها -->
-  <section id="questions" class="section">
+  <section id="questions" class="section reveal">
     <div class="container">
       <h2>نمونه سوال‌ها</h2>
       <p class="section-lead">نمونه‌سؤال‌های امتحانی برای تمرین و آمادگی.</p>
@@ -151,7 +198,7 @@
   </section>
 
   <!-- بلاگ -->
-  <section id="blog" class="section section-alt">
+  <section id="blog" class="section section-alt reveal">
     <div class="container">
       <h2>بلاگ</h2>
       <p class="section-lead">نوشته‌ها، نقدها و خوانش‌هایی درباره‌ی ادبیات فارسی.</p>
@@ -163,11 +210,11 @@
   </section>
 
   <!-- مقالات و ارائه‌ها -->
-  <section id="papers" class="section">
+  <section id="papers" class="section section-wide reveal">
     <div class="container">
       <h2>مقالات و ارائه‌ها</h2>
       <p class="section-lead">مقالات و ارائه‌های پژوهشی در همایش‌ها و کنفرانس‌های ادبیات فارسی.</p>
-      <ol class="papers-list">
+      <ul class="papers-list">
         <li>
           <h3>بررسی تطبیقی فضای گوتیک در بوف کور صادق هدایت و الجزار حسن الجندی</h3>
           <p>چهارمین همایش بین‌المللی دانشجویان ادبیات، تاریخ و مطالعات فرهنگی — ۱۴۰۴</p>
@@ -190,19 +237,19 @@
         </li>
         <li>
           <h3>بررسی تقویت مهارت خواندن در اشعار خاقانی شروانی</h3>
-          <p>ششمین همایش ملی دانش آموزش محتوا (PCK) در رشته آموزش زبان و ادبیات فارسی — ۱۴۰۴</p>
+          <p>ششمین همایش ملی دانش آموزش محتوا (<bdi dir="ltr">PCK</bdi>) در رشته آموزش زبان و ادبیات فارسی — ۱۴۰۴</p>
         </li>
         <li>
           <h3>بررسی روان‌شناسی شفقت گیلبرت در غزلیات حافظ</h3>
-          <p>چهارمین همایش ملی دانش آموزش محتوا (PCK) در رشته آموزش زبان و ادبیات فارسی — ۱۴۰۲</p>
-          <p>با علی‌اکبر کمالی‌نهاد و محمدجواد سلطانی‌منش</p>
+          <p>چهارمین همایش ملی دانش آموزش محتوا (<bdi dir="ltr">PCK</bdi>) در رشته آموزش زبان و ادبیات فارسی — ۱۴۰۲</p>
+          <p class="coauthors">با علی‌اکبر کمالی‌نهاد و محمدجواد سلطانی‌منش</p>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
   <!-- تماس -->
-  <section id="contact" class="section">
+  <section id="contact" class="section section-alt reveal">
     <div class="container contact-grid">
       <div>
         <h2>تماس</h2>
@@ -210,18 +257,25 @@
           پیام خود را از طریق همین فرم بفرستید؛ دبیر پاسخ می‌دهد.
           شماره تماس در سایت درج نمی‌شود.
         </p>
+        <p class="form-note">فرم تماس هنوز به سامانه‌ی پیام‌رسانی متصل نشده است.</p>
       </div>
-      <form id="contact-form" novalidate>
-        <label for="cf-name">نام و نام خانوادگی</label>
-        <input type="text" id="cf-name" name="name" required autocomplete="name">
-
-        <label for="cf-email">ایمیل <span class="optional">(اختیاری)</span></label>
-        <input type="email" id="cf-email" name="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
-
-        <label for="cf-message">پیام</label>
-        <textarea id="cf-message" name="message" rows="5" required></textarea>
-
-        <button type="submit" class="btn btn-gold">ارسال پیام</button>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div>
+          <label for="cf-name">نام و نام خانوادگی</label>
+          <input type="text" id="cf-name" name="name" required autocomplete="name" aria-describedby="cf-name-err">
+          <p class="field-error" id="cf-name-err" role="alert" hidden></p>
+        </div>
+        <div>
+          <label for="cf-email">ایمیل <span class="optional">(اختیاری)</span></label>
+          <input type="email" id="cf-email" name="email" autocomplete="email" dir="ltr" placeholder="name@example.com" spellcheck="false" aria-describedby="cf-email-err">
+          <p class="field-error" id="cf-email-err" role="alert" hidden></p>
+        </div>
+        <div>
+          <label for="cf-message">پیام</label>
+          <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-err"></textarea>
+          <p class="field-error" id="cf-message-err" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="btn btn-gold" id="cf-submit">ارسال پیام</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -234,7 +288,7 @@
     <p class="footer-brand">هِیربدِ واژه‌ها — از کلاس ادبیات تا جهان واژه‌ها</p>
     <p>مهدی خالقی — دبیر ادبیات فارسی</p>
     <p class="footer-credits">
-      عکس‌ها: آرامگاه فردوسی (Arashk rp2، CC BY-SA 4.0)؛ حافظیه (Bernard Gagnon، CC BY-SA 4.0)؛
+      عکس‌ها: آرامگاه فردوسی (Arashk rp2، <bdi dir="ltr">CC BY-SA 4.0</bdi>)؛ حافظیه (Bernard Gagnon، <bdi dir="ltr">CC BY-SA 4.0</bdi>)؛
       خوشنویسی شکسته‌نستعلیق (عبدالمجید طالقانی، مالکیت عمومی) — ویکی‌مدیا کامنز.
       پوستر: طه عزیزی.
     </p>
