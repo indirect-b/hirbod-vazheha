@@ -71,7 +71,7 @@
   ];
 
   var index = FALLBACK_INDEX;
-  fetch("content.json")
+  fetch("content.json?v=2")
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (data) { if (data && data.entries && data.entries.length) index = data.entries; })
     .catch(function () { /* نمایه‌ی پشتیبان استفاده می‌شود */ });
@@ -222,7 +222,7 @@
   var deck = [];
   var shownCount = 0;
 
-  fetch("hafez.json")
+  fetch("hafez.json?v=2")
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (data) { if (data && data.verses && data.verses.length === 10) verses = data.verses; })
     .catch(function () { /* ابیات پشتیبان استفاده می‌شوند */ });
