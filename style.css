@@ -177,6 +177,16 @@ img { max-width: 100%; height: auto; display: block; }
 .empty-title { font-size: 1.25rem; font-weight: 900; color: var(--teal-deep); margin-bottom: .3em; }
 .empty-state p:last-child { margin: 0; color: var(--muted); }
 
+/* مقالات و ارائه‌ها */
+.papers-list { padding-inline-start: 1.4em; margin-top: 20px; }
+.papers-list li {
+  background: var(--card); border: 1px solid var(--paper-line);
+  border-radius: 8px; padding: 14px 18px; margin-bottom: 12px;
+  list-style-position: inside;
+}
+.papers-list h3 { font-size: 1.05rem; margin-bottom: .2em; }
+.papers-list p { margin: 0; color: var(--muted); font-size: .95rem; }
+
 /* تماس */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: start; }
 .contact-note { color: var(--muted); font-size: .95rem; }
